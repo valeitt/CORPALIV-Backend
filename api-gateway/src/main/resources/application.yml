@@ -1,0 +1,56 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    web-application-type: reactive
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret-key: esta_es_mi_compleja_clave_secreta
+
+  cloud:
+    gateway:
+      routes:
+
+        - id: ms-contenidos-programas
+          uri: http://ms-contenidos:8082
+          predicates:
+            - Path=/api/programas/**
+
+        - id: ms-contenidos-productos
+          uri: http://ms-contenidos:8082
+          predicates:
+            - Path=/api/productos/**
+
+        - id: ms-contenidos-historias
+          uri: http://ms-contenidos:8082
+          predicates:
+            - Path=/api/historias/**
+
+        - id: ms-vinculacion-solicitudes
+          uri: http://ms-vinculacion:8083
+          predicates:
+            - Path=/api/solicitudes/**
+
+        - id: ms-vinculacion-contacto
+          uri: http://ms-vinculacion:8083
+          predicates:
+            - Path=/api/contacto/**
+
+        - id: ms-admin
+          uri: http://ms-admin:8081
+          predicates:
+            - Path=/auth/**
+
+        - id: ms-contenidos
+          uri: http://ms-contenidos:8082
+          predicates:
+            - Path=/clientes/**
+
+        - id: ms-vinculacion
+          uri: http://ms-vinculacion:8083
+          predicates:
+            - Path=/compras/**

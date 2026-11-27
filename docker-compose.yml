@@ -1,0 +1,38 @@
+# CORPALIV — Docker Compose (Fase 2)
+# Ejecutar: docker compose up --build
+
+x-common-env: &common-env
+  SECRET: "esta_es_mi_compleja_clave_secreta"
+
+services:
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      <<: *common-env
+    depends_on:
+      - ms-admin
+      - ms-contenidos
+      - ms-vinculacion
+
+  ms-admin:
+    build: ./auth-service
+    ports:
+      - "8081:8081"
+    environment:
+      <<: *common-env
+
+  ms-contenidos:
+    build: ./cliente-service
+    ports:
+      - "8082:8082"
+    environment:
+      <<: *common-env
+
+  ms-vinculacion:
+    build: ./compra-service
+    ports:
+      - "8083:8083"
+    environment:
+      <<: *common-env
