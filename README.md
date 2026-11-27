@@ -272,5 +272,5 @@ Qué cubren:
 ## 8. Notas
 
 - El proyecto funciona **solo en local**; no usa AWS.
-- La app Android se conecta desde el emulador usando `http://10.0.2.2:8080`.
+- La app Android se conecta desde el emulador usando `http://localhost:8080` con `adb reverse tcp:8080 tcp:8080`.
 - Los módulos de ejemplo del template original fueron retirados; el flujo CORPALIV usa únicamente los cuatro servicios descritos arriba.
