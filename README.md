@@ -245,4 +245,4 @@ Qué cubren:
 
 - El proyecto funciona **solo en local**; no usa AWS.
 - La app Android se conecta desde el emulador usando `http://10.0.2.2:8080`.
-- Los módulos de ejemplo del template original (`producto-service`, `pago-service`, entre otros) no son parte del flujo principal CORPALIV.
+- Los módulos de ejemplo del template original fueron retirados; el flujo CORPALIV usa únicamente los cuatro servicios descritos arriba.
